@@ -17,7 +17,7 @@ curl --fail http://127.0.0.1:8080/health
 
 最常见的启动错误是 `GW_ADMIN_PASSWORD` 缺失、为空或仅含空白字符。无效的数值设置也会使启动停止。请检查 `GW_WORKERS`（1–4）、正数的 `GW_TICK_SECONDS` 和 `GW_STALL_MINUTES`、至少为 1 的最小间隔值，以及至少为 1 的 `GW_LOG_RETENTION_DAYS`。如果修改了 `GW_PORT`，健康检查和浏览器访问请使用该端口。
 
-如果容器已启动但页面无法访问，请检查主机端口是否空闲，以及 `GW_BIND` 是否为你正在打开的地址。应用在容器内监听 `0.0.0.0`；主机暴露由 Compose 控制。
+如果容器已启动但页面无法访问，请检查主机端口是否空闲，以及 `GW_BIND` 是否为你正在打开的地址。应用在容器内监听 `0.0.0.0`；使用端口映射时，主机暴露由 Compose 控制。使用 host 网络（`--network host` / `network_mode: host`）时没有端口映射，应用监听的地址就是它在主机上的暴露范围，见[配置](Configuration-zh)。
 
 ## 来源拉取失败
 

@@ -39,8 +39,8 @@ Compose 读取项目 `.env` 用于变量插值和容器环境。应用本身不�
 无需本地构建即可拉取并启动已发布版本：
 
 ```bash
-GW_IMAGE=ghcr.io/xjoker/gitwarden:20261016.1 docker compose pull
-GW_IMAGE=ghcr.io/xjoker/gitwarden:20261016.1 docker compose up -d --no-build
+GW_IMAGE=ghcr.io/xjoker/gitwarden:20261019.2 docker compose pull
+GW_IMAGE=ghcr.io/xjoker/gitwarden:20261019.2 docker compose up -d --no-build
 curl --fail http://127.0.0.1:8080/health
 ```
 
