@@ -1,6 +1,6 @@
 # Release validation — 20261010.1
 
-> **Note:** This page is the validation record for version **20261010.1**. The later v20261016.1 release notes report **261** tests; see the footnote.[^1]
+> **Note:** This page is the validation record for version **20261010.1**. The v20261016.1 release notes report **261** tests; see the footnote for the CI record.[^1]
 
 Validation used local disposable Git repositories, SQLite databases, Gitea and Forgejo containers, and synthetic credentials. Public screenshots in [images](https://github.com/xjoker/GitWarden/tree/main/docs/images) use demonstration names and example domains.
 
@@ -40,9 +40,10 @@ Browser findings addressed include credential rotation breaking binding, prematu
 
 Linux amd64 and arm64 images were built locally. Both passed health/login checks, non-root UID verification, and persisted database contents after container removal and recreation. The repository's Compose configuration also passed startup with `.env`, a named volume, and a non-default port. Temporary test containers and volumes were removed.
 
-The GitHub Actions workflow is prepared to run lint, tests, both architecture builds and startup checks before publishing versioned GHCR images. GitHub-hosted execution, registry publication and a separately published GitHub Wiki have not been performed. The public repository identity still requires a maintainer decision. GitWarden uses [Apache License 2.0](https://github.com/xjoker/GitWarden/blob/main/LICENSE). No Git or container image was pushed.
+The GitHub Actions workflow is prepared to run lint, tests, both architecture builds and startup checks before publishing versioned GHCR images. GitHub-hosted execution, registry publication and a separately published GitHub Wiki have not been performed. The public repository identity still requires a maintainer decision. GitWarden uses [Apache License 2.0](https://github.com/xjoker/GitWarden/blob/main/LICENSE). No Git or container image was pushed.[^2]
 
-[^1]: **Wiki correction (test count).** The figure 175 is the recorded result for version 20261010.1 and is kept as the source has it. The [v20261016.1 release notes](https://github.com/xjoker/GitWarden/releases/tag/v20261016.1) (section "Validation", published 2026-10-16) state: "The full local suite passed all 261 tests, including real Gitea, Forgejo, and SSH integration tests." `docs/Validation.md` has not been updated for 20261016.1.
+[^1]: **Wiki correction (test count).** The figure 175 is the recorded result for version 20261010.1 and is kept as the source has it. The [v20261016.1 release notes](https://github.com/xjoker/GitWarden/releases/tag/v20261016.1) report 261 tests. What CI shows: in [GitHub Actions run 38846917227](https://github.com/xjoker/GitWarden/actions/runs/38846917227) (tag `v20261016.1`, commit 4a5acbc, 2026-10-16 11:43–11:48 UTC+8), job "Lint, unit, and platform integration tests" logged `233 passed, 28 skipped` for `uv run pytest -q` and `28 passed` for `GW_IT=1 uv run pytest -q tests/integration` (233 + 28 = 261). The run log does not show where else those tests were run or which integration platforms they cover beyond the job name; the Wiki makes no further claim. `docs/Validation.md` has not been updated for 20261016.1.
+[^2]: **Wiki correction (publication boundary).** This paragraph describes the state at 20261010.1 and is no longer accurate. [GitHub Actions run 38846917227](https://github.com/xjoker/GitWarden/actions/runs/38846917227) for tag `v20261016.1` succeeded on 2026-10-16 (11:43–11:48 UTC+8); its "Publish release image" job pushed `ghcr.io/xjoker/gitwarden:20261016.1` and `ghcr.io/xjoker/gitwarden:latest` (linux/amd64 and linux/arm64). GHCR lists both tags (checked 2026-10-19 UTC+8). The public repository is [xjoker/GitWarden](https://github.com/xjoker/GitWarden). The GitHub Wiki has not been published yet (pages in preparation as of 2026-10-19).
 
 ---
 

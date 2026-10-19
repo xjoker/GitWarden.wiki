@@ -17,11 +17,11 @@
 
 - [首页](Home#简体中文)
 - [概览](Overview-zh)
-- [快速开始](Getting-started-zh)
+- [入门](Getting-started-zh)
 - [部署](Deployment-zh)
 - [配置](Configuration-zh)
 - [备份与恢复](Backup-and-recovery-zh)
-- [平台](Platforms-zh)
+- [平台接入](Platforms-zh)
 - [故障排查](Troubleshooting-zh)
 - [发布](Publishing-zh)
 - [发布验证](Validation-zh)

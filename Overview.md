@@ -2,7 +2,7 @@
 
 > Mirror the present. Preserve the past.
 
-This directory contains the Markdown source for the GitHub Wiki. The project README is the short entry point; these pages carry the operational details needed to deploy, configure, operate, and recover a GitWarden instance.
+This directory contains the Markdown source for the GitHub Wiki.[^1] The project README is the short entry point; these pages carry the operational details needed to deploy, configure, operate, and recover a GitWarden instance.
 
 ## Choose a task
 
@@ -43,6 +43,8 @@ Screenshots referenced by these pages live under `docs/images/` in the repositor
 - [Troubleshooting](Troubleshooting) — run and activity logs
 
 Return to the [project README](https://github.com/xjoker/GitWarden/blob/main/README.md) or the [Chinese README](https://github.com/xjoker/GitWarden/blob/main/README.zh-CN.md).
+
+[^1]: **Wiki note.** This sentence comes from the repository file `docs/wiki/Home.md` and refers to the `docs/wiki/` directory. On the Wiki, this page is rendered from that source; the Markdown sources live in the main repository under [`docs/wiki/`](https://github.com/xjoker/GitWarden/tree/main/docs/wiki).
 
 ---
 

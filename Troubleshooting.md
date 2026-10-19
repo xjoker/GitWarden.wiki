@@ -39,7 +39,7 @@ The history repository also carries `gw/binding`. If its binding tag does not ma
 | `audit_alert` | A previously confirmed history tag is missing or has a different object. | Treat the target as incomplete, stop writes, and restore from the local archive or an independent volume backup. |
 | `error` or `failed` | Git, authentication, or a platform operation returned an error. | Read the target step in the run log, correct the reported cause, then use **Retry**. |
 
-The main mirror is not updated when the history gate or remote-value check fails. A target can therefore remain behind while the local archive continues collecting new source states; once the target is healthy, the pending preservation tags are pushed before the main mirror catches up.
+The main mirror is not updated when the history gate or remote-value check fails.[^1] A target can therefore remain behind while the local archive continues collecting new source states; once the target is healthy, the pending preservation tags are pushed before the main mirror catches up.
 
 ## Platform discovery or provisioning fails
 
@@ -69,6 +69,8 @@ docker compose ps
 ```
 
 Compare `version` with the intended `VERSION`/`vYYYYMMDD.N` release and compare `git_commit` when the release build supplies one. If they differ, recreate the service with the intended `GW_IMAGE` or local build, then check health again.
+
+[^1]: **Wiki note (from source code, not from docs/).** When any ref of a target is `gate_blocked` or in `conflict`, that target pushes no main-mirror ref updates in that run — the whole batch waits, not only the affected ref. Source: [`gitwarden/target.py:238`](https://github.com/xjoker/GitWarden/blob/4a5acbc032a00cfb5762f8f9e18e959ede7cab37/gitwarden/target.py#L238) (`if result.gate_blocked or result.main_conflicts: return`) at commit 4a5acbc.
 
 ---
 
