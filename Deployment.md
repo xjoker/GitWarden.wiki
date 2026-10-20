@@ -34,15 +34,17 @@ Open <http://127.0.0.1:8080>, sign in, and complete [Getting started](Getting-st
 
 Release images are made available after a `vYYYYMMDD.N` tag, matching `VERSION`, passes CI. The release build publishes Linux amd64 and arm64 images to `ghcr.io/xjoker/gitwarden`; it does not require a manually created PAT.
 
-Pull and start a published version without a local build:
+Pull and start the latest published version without a local build:
 
 ```bash
-GW_IMAGE=ghcr.io/xjoker/gitwarden:20261019.2 docker compose pull
-GW_IMAGE=ghcr.io/xjoker/gitwarden:20261019.2 docker compose up -d --no-build
+GW_IMAGE=ghcr.io/xjoker/gitwarden:latest docker compose pull
+GW_IMAGE=ghcr.io/xjoker/gitwarden:latest docker compose up -d --no-build
 curl --fail http://127.0.0.1:8080/health
 ```
 
-Choose an existing version from the [container package](https://github.com/xjoker/GitWarden/pkgs/container/gitwarden); release notes are in [CHANGELOG.md](https://github.com/xjoker/GitWarden/blob/main/CHANGELOG.md). Use 20261019.2 or later if you rely on `GW_HOST` or `[server] host`. Do not mix a local build and a release image in the same verification step; check `/health` after the container is recreated.
+Latest release: [![Latest release](https://img.shields.io/github/v/release/xjoker/GitWarden)](https://github.com/xjoker/GitWarden/releases/latest)
+
+To pin a version, replace `latest` with the version shown on the badge or on the [Releases](https://github.com/xjoker/GitWarden/releases) page, without the leading `v`: release `vYYYYMMDD.N` is image tag `YYYYMMDD.N`. Choose an existing version from the [container package](https://github.com/xjoker/GitWarden/pkgs/container/gitwarden); release notes are in [CHANGELOG.md](https://github.com/xjoker/GitWarden/blob/main/CHANGELOG.md). Use 20261019.2 or later if you rely on `GW_HOST` or `[server] host`. Do not mix a local build and a release image in the same verification step; check `/health` after the container is recreated.
 
 ## Plain Docker
 

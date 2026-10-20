@@ -1,5 +1,7 @@
 # GitWarden Wiki
 
+[![Latest release](https://img.shields.io/github/v/release/xjoker/GitWarden)](https://github.com/xjoker/GitWarden/releases/latest)
+
 > Mirror the present. Preserve the past.
 >
 > 镜像当前状态，保全已有历史。

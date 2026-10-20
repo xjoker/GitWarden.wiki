@@ -176,7 +176,7 @@ The archive and SQLite database are both required for a complete local recovery.
 
 The WebUI starts in English and has a Simplified Chinese switch. Each task can enable detailed Git logging. Errors always retain redacted output; successful runs retain full redacted Git output only when detailed logging is enabled. One raw output record is limited to 64 KiB. Log retention removes run and activity records, not preservation events, archives, or Git objects.
 
-[^1]: **Wiki note (from source code, not from docs/).** With host networking, the image healthcheck always connects to `127.0.0.1:${GW_PORT}`, so binding to a single interface address makes Docker report the container as unhealthy even though the WebUI works; bind to `127.0.0.1`, or override the healthcheck to use your address. Source: [`Dockerfile:35-36`](https://github.com/xjoker/GitWarden/blob/eca4d6a2255a072e993a054225112d448f7e6f6a/Dockerfile#L35-L36) at eca4d6a.
+[^1]: **Wiki note (from source code, not from docs/).** Applies to images 20261019.2 and earlier. With host networking, the image healthcheck always connects to `127.0.0.1:${GW_PORT}`, so binding to a single interface address makes Docker report the container as unhealthy even though the WebUI works; bind to `127.0.0.1`, or override the healthcheck to use your address. Source: [`Dockerfile:35-36`](https://github.com/xjoker/GitWarden/blob/eca4d6a2255a072e993a054225112d448f7e6f6a/Dockerfile#L35-L36) at eca4d6a.
 
 ---
 

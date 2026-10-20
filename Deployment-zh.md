@@ -36,15 +36,17 @@ Compose 读取项目 `.env` 用于变量插值和容器环境。应用本身不�
 
 当与 `VERSION` 一致的 `vYYYYMMDD.N` 标签通过 CI 后，即会提供发布镜像。发布构建会将 Linux amd64 和 arm64 镜像发布到 `ghcr.io/xjoker/gitwarden`；不需要手动创建 PAT。
 
-无需本地构建即可拉取并启动已发布版本：
+无需本地构建即可拉取并启动最新发布版本：
 
 ```bash
-GW_IMAGE=ghcr.io/xjoker/gitwarden:20261019.2 docker compose pull
-GW_IMAGE=ghcr.io/xjoker/gitwarden:20261019.2 docker compose up -d --no-build
+GW_IMAGE=ghcr.io/xjoker/gitwarden:latest docker compose pull
+GW_IMAGE=ghcr.io/xjoker/gitwarden:latest docker compose up -d --no-build
 curl --fail http://127.0.0.1:8080/health
 ```
 
-请从 [Releases](https://github.com/xjoker/GitWarden/releases) 中选择一个已存在的版本。不要在同一个验证步骤中混用本地构建和发布镜像；容器重建后检查 `/health`。
+最新版本：[![Latest release](https://img.shields.io/github/v/release/xjoker/GitWarden)](https://github.com/xjoker/GitWarden/releases/latest)
+
+如需锁定版本，把 `latest` 换成徽章或 [Releases](https://github.com/xjoker/GitWarden/releases) 页上显示的版本号，去掉开头的 `v`：发布 `vYYYYMMDD.N` 对应镜像标签 `YYYYMMDD.N`。请从 [Releases](https://github.com/xjoker/GitWarden/releases) 中选择一个已存在的版本。不要在同一个验证步骤中混用本地构建和发布镜像；容器重建后检查 `/health`。
 
 ## 普通 Docker
 
