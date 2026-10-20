@@ -44,6 +44,8 @@ curl --fail http://127.0.0.1:8080/health
 
 Latest release: [![Latest release](https://img.shields.io/github/v/release/xjoker/GitWarden)](https://github.com/xjoker/GitWarden/releases/latest)
 
+For production, pin a specific version instead of `latest`. Before pulling `latest` again, read [CHANGELOG.md](https://github.com/xjoker/GitWarden/blob/main/CHANGELOG.md) and back up `/data` (see [Backup and recovery](Backup-and-recovery)).
+
 To pin a version, replace `latest` with the version shown on the badge or on the [Releases](https://github.com/xjoker/GitWarden/releases) page, without the leading `v`: release `vYYYYMMDD.N` is image tag `YYYYMMDD.N`. Choose an existing version from the [container package](https://github.com/xjoker/GitWarden/pkgs/container/gitwarden); release notes are in [CHANGELOG.md](https://github.com/xjoker/GitWarden/blob/main/CHANGELOG.md). Use 20261019.2 or later if you rely on `GW_HOST` or `[server] host`. Do not mix a local build and a release image in the same verification step; check `/health` after the container is recreated.
 
 ## Plain Docker

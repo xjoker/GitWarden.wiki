@@ -46,7 +46,9 @@ curl --fail http://127.0.0.1:8080/health
 
 最新版本：[![Latest release](https://img.shields.io/github/v/release/xjoker/GitWarden)](https://github.com/xjoker/GitWarden/releases/latest)
 
-如需锁定版本，把 `latest` 换成徽章或 [Releases](https://github.com/xjoker/GitWarden/releases) 页上显示的版本号，去掉开头的 `v`：发布 `vYYYYMMDD.N` 对应镜像标签 `YYYYMMDD.N`。请从 [Releases](https://github.com/xjoker/GitWarden/releases) 中选择一个已存在的版本。不要在同一个验证步骤中混用本地构建和发布镜像；容器重建后检查 `/health`。
+生产环境请锁定具体版本，不要用 `latest`。重新拉取 `latest` 前，先阅读 [CHANGELOG.md](https://github.com/xjoker/GitWarden/blob/main/CHANGELOG.md) 并备份 `/data`（见[备份与恢复](Backup-and-recovery-zh)）。
+
+如需锁定版本，把 `latest` 换成徽章或 [Releases](https://github.com/xjoker/GitWarden/releases) 页上显示的版本号，去掉开头的 `v`：发布 `vYYYYMMDD.N` 对应镜像标签 `YYYYMMDD.N`。请选择一个已存在的版本。不要在同一个验证步骤中混用本地构建和发布镜像；容器重建后检查 `/health`。
 
 ## 普通 Docker
 
